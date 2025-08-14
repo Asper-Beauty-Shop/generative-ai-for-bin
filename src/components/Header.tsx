@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 const Header = () => {
   return (
     <header className="w-full bg-background border-b border-border py-4 px-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-end gap-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Search Box */}
-        <div className="relative flex-1 max-w-md">
+        <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
@@ -16,12 +16,15 @@ const Header = () => {
           />
         </div>
         
-        {/* Logo */}
-        <div className="flex items-center">
+        {/* Logo - Centered */}
+        <div className="absolute left-1/2 -translate-x-1/2">
           <h2 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             Asper Shop
           </h2>
         </div>
+        
+        {/* Empty space for balance */}
+        <div className="max-w-md"></div>
       </div>
     </header>
   );
