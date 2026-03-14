@@ -24,8 +24,14 @@ const Header = () => {
           </h2>
         </div>
         
-        {/* Empty space for balance */}
-        <div className="max-w-md"></div>
+        {/* Navigation */}
+        <div className="flex items-center gap-4">
+          <Link to="/products">
+            <Button variant="ghost" className="text-foreground hover:text-primary">
+              Products
+            </Button>
+          </Link>
+        </div>
       </div>
     </header>
   );
