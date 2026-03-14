@@ -3,8 +3,7 @@ import { Sparkles } from "lucide-react";
 const PromoHeader = () => {
   return (
     <div 
-      className="w-full py-3 text-center text-white font-medium text-sm"
-      style={{ background: 'var(--gradient-promo)' }}
+      className="w-full py-3 text-center text-white font-medium text-sm bg-primary"
     >
       <div className="flex items-center justify-center gap-2">
         <Sparkles className="w-4 h-4" />
