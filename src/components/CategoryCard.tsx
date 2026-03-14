@@ -7,12 +7,7 @@ interface CategoryCardProps {
 const CategoryCard = ({ title, image, description }: CategoryCardProps) => {
   return (
     <div 
-      className="group cursor-pointer rounded-2xl overflow-hidden bg-card border transition-all duration-300 hover:scale-105"
-      style={{ 
-        background: 'var(--gradient-card)',
-        boxShadow: 'var(--shadow-card)',
-        transition: 'var(--transition-smooth)'
-      }}
+      className="group cursor-pointer rounded-2xl overflow-hidden bg-card border border-border shadow-md transition-all duration-300 hover:scale-105"
     >
       <div className="aspect-square overflow-hidden">
         <img 
