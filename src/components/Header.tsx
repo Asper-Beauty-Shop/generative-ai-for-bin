@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
@@ -23,8 +24,14 @@ const Header = () => {
           </h2>
         </div>
         
-        {/* Empty space for balance */}
-        <div className="max-w-md"></div>
+        {/* Navigation */}
+        <div className="flex items-center gap-4">
+          <Link to="/products">
+            <Button variant="ghost" className="text-foreground hover:text-primary">
+              Products
+            </Button>
+          </Link>
+        </div>
       </div>
     </header>
   );
