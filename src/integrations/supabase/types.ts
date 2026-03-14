@@ -14,42 +14,225 @@ export type Database = {
   }
   public: {
     Tables: {
+      brands: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          logo_image_path: string | null
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          logo_image_path?: string | null
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          logo_image_path?: string | null
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      concierge_profiles: {
+        Row: {
+          created_at: string | null
+          id: string
+          recommended_routine: Json | null
+          skin_concern: string | null
+          skin_type: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          recommended_routine?: Json | null
+          skin_concern?: string | null
+          skin_type?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          recommended_routine?: Json | null
+          skin_concern?: string | null
+          skin_type?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
+          ai_persona_lead: string | null
+          asper_category: string | null
+          availability_status: string | null
+          bestseller_rank: number | null
+          biomarker_target: string | null
           brand: string
           category: string
+          clinical_badge: string | null
+          condition: string | null
+          contraindications: string | null
           created_at: string
           description: string
+          gold_stitch_tier: boolean | null
+          gtin: string | null
+          handle: string | null
+          hex_swatch: string | null
           id: string
           image_url: string | null
           in_stock: boolean | null
+          inventory_total: number | null
+          is_bestseller: boolean | null
+          key_ingredients: string[] | null
+          medical_tags: string[] | null
+          mpn: string | null
           name: string
+          pharmacist_note: string | null
           price: number
+          primary_concern: string | null
+          product_highlights: string[] | null
+          regimen_step: string | null
           tags: string[] | null
+          texture_profile: string | null
+          title: string | null
         }
         Insert: {
+          ai_persona_lead?: string | null
+          asper_category?: string | null
+          availability_status?: string | null
+          bestseller_rank?: number | null
+          biomarker_target?: string | null
           brand: string
           category: string
+          clinical_badge?: string | null
+          condition?: string | null
+          contraindications?: string | null
           created_at?: string
           description: string
+          gold_stitch_tier?: boolean | null
+          gtin?: string | null
+          handle?: string | null
+          hex_swatch?: string | null
           id?: string
           image_url?: string | null
           in_stock?: boolean | null
+          inventory_total?: number | null
+          is_bestseller?: boolean | null
+          key_ingredients?: string[] | null
+          medical_tags?: string[] | null
+          mpn?: string | null
           name: string
+          pharmacist_note?: string | null
           price: number
+          primary_concern?: string | null
+          product_highlights?: string[] | null
+          regimen_step?: string | null
           tags?: string[] | null
+          texture_profile?: string | null
+          title?: string | null
         }
         Update: {
+          ai_persona_lead?: string | null
+          asper_category?: string | null
+          availability_status?: string | null
+          bestseller_rank?: number | null
+          biomarker_target?: string | null
           brand?: string
           category?: string
+          clinical_badge?: string | null
+          condition?: string | null
+          contraindications?: string | null
           created_at?: string
           description?: string
+          gold_stitch_tier?: boolean | null
+          gtin?: string | null
+          handle?: string | null
+          hex_swatch?: string | null
           id?: string
           image_url?: string | null
           in_stock?: boolean | null
+          inventory_total?: number | null
+          is_bestseller?: boolean | null
+          key_ingredients?: string[] | null
+          medical_tags?: string[] | null
+          mpn?: string | null
           name?: string
+          pharmacist_note?: string | null
           price?: number
+          primary_concern?: string | null
+          product_highlights?: string[] | null
+          regimen_step?: string | null
           tags?: string[] | null
+          texture_profile?: string | null
+          title?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          display_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          display_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          display_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      telemetry_events: {
+        Row: {
+          created_at: string | null
+          event: string
+          id: string
+          payload: Json | null
+          source: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          event: string
+          id?: string
+          payload?: Json | null
+          source?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          event?: string
+          id?: string
+          payload?: Json | null
+          source?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
