@@ -14,9 +14,15 @@ import { cn } from "@/lib/utils";
 
 const LUXURY_EASE = [0.19, 1, 0.22, 1] as const;
 
+interface ChatMessage {
+  role: string;
+  content: string;
+  trayProducts?: unknown;
+}
+
 export const BeautyAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Record<string, any>[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { language, locale } = useLanguage();
