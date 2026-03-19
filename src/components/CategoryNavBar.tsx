@@ -31,6 +31,7 @@ export const CategoryNavBar = () => {
               <Link
                 key={cat.href}
                 to={cat.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "whitespace-nowrap px-4 py-2.5 text-xs font-medium uppercase tracking-wider transition-all duration-200 border-b-2",
                   isActive
