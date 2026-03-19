@@ -8,9 +8,12 @@
  *   WHATSAPP_PHONE_NUMBER_ID — from Meta Business Suite > WhatsApp > Phone Number ID
  */
 
-const VERIFY_TOKEN = Deno.env.get("META_VERIFY_TOKEN")!;
-const PAGE_ACCESS_TOKEN = Deno.env.get("META_PAGE_ACCESS_TOKEN")!;
-const WA_PHONE_ID = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID")!;
+const VERIFY_TOKEN = Deno.env.get("META_VERIFY_TOKEN");
+const PAGE_ACCESS_TOKEN = Deno.env.get("META_PAGE_ACCESS_TOKEN");
+const WA_PHONE_ID = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
+if (!VERIFY_TOKEN || !PAGE_ACCESS_TOKEN || !WA_PHONE_ID) {
+  throw new Error("Missing required environment variables: META_VERIFY_TOKEN, META_PAGE_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID");
+}
 const BEAUTY_ASSISTANT_URL = "https://vhgwvfedgfmcixhdyttt.supabase.co/functions/v1/beauty-assistant";
 
 // Per-user conversation history (resets on cold start)

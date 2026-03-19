@@ -4,7 +4,10 @@
  *   https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://vhgwvfedgfmcixhdyttt.supabase.co/functions/v1/telegram-bot
  */
 
-const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
+const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN");
+if (!BOT_TOKEN) {
+  throw new Error("Missing required environment variable: TELEGRAM_BOT_TOKEN");
+}
 const BEAUTY_ASSISTANT_URL = "https://vhgwvfedgfmcixhdyttt.supabase.co/functions/v1/beauty-assistant";
 
 // In-memory conversation history per chat (resets on cold start — acceptable for edge functions)

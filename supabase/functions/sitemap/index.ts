@@ -14,10 +14,12 @@ const STATIC_PAGES = [
 ];
 
 Deno.serve(async () => {
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !supabaseKey) {
+    return new Response("Missing required environment variables: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY", { status: 500 });
+  }
+  const supabase = createClient(supabaseUrl, supabaseKey);
 
   // Fetch all active product handles + updated_at
   const { data: products } = await supabase

@@ -51,7 +51,7 @@ const overlayVariants = {
 export const BeautyAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activePersona, setActivePersona] = useState<Persona>("rose");
-  const [messages, setMessages] = useState<Record<string, any>[]>([]);
+  const [messages, setMessages] = useState<Record<string, unknown>[]>([]);
   const [inputValue, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { language, locale } = useLanguage();
@@ -121,7 +121,7 @@ export const BeautyAssistant = () => {
               to: user.email,
               customer_name: profile?.display_name || undefined,
               ai_summary: reply.slice(0, 800),
-              regimen: data.products?.map((p: any) => ({
+              regimen: data.products?.map((p: Record<string, unknown>) => ({
                 title: p.title || p.name,
                 brand: p.brand,
                 price: p.price,
