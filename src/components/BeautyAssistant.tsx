@@ -197,9 +197,14 @@ export const BeautyAssistant = () => {
                   <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-display shrink-0 shadow-sm overflow-hidden">
                     <img src={meta.avatar} alt={meta.label} className="w-full h-full object-cover" />
                   </div>
-                  <div className="bg-card/80 border border-white p-4 rounded-2xl rounded-tl-none shadow-sm text-sm text-foreground leading-relaxed">
-                    {isAr ? meta.greetingAr : meta.greeting}
-                  </div>
+                  <h4 className="text-asper-ink font-heading text-xl font-bold mb-2">
+                    {isAr ? "استشارة مجانية" : "Private Consultation"}
+                  </h4>
+                  <p className="text-asper-ink/70 text-sm max-w-xs mx-auto leading-relaxed">
+                    {isAr 
+                      ? "أهلاً بكِ في عيادتنا الرقمية. صفي لي حالة بشرتكِ أو ما تبحثين عنه."
+                      : "Welcome to our digital clinic. Tell me about your skin concerns or what you're looking for."}
+                  </p>
                 </div>
               )}
 

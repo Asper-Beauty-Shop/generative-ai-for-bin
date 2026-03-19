@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Link, useParams } from "react-router-dom";
 import pdpHowToUse from "@/assets/pdp-how-to-use.jpg";
 import pdpIngredients from "@/assets/pdp-ingredients.jpg";
@@ -69,6 +69,35 @@ const ProductDetail = () => {
   const addItem = useCartStore((state) => state.addItem);
   const { toggleItem, isInWishlist } = useWishlistStore();
 
+  const BASE_URL = "https://www.asperbeautyshop.com";
+  usePageMeta({
+    title: product
+      ? `${product.title} — ${product.brand || "Asper Beauty Shop"}`
+      : "Product — Asper Beauty Shop",
+    description: product?.pharmacist_note || product?.description || undefined,
+    image: product?.image_url || undefined,
+    canonical: `/product/${handle}`,
+    type: "product",
+    jsonLd: product ? {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.title,
+      description: product.pharmacist_note || product.description || "",
+      image: product.image_url || `${BASE_URL}/og-image.jpg`,
+      brand: { "@type": "Brand", name: product.brand },
+      offers: {
+        "@type": "Offer",
+        price: product.price,
+        priceCurrency: "JOD",
+        availability: product.in_stock !== false
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+        url: `${BASE_URL}/product/${product.handle}`,
+        seller: { "@type": "Organization", name: "Asper Beauty Shop" },
+      },
+    } : undefined,
+  });
+
   useEffect(() => {
     const loadProduct = async () => {
       if (!handle) return;
@@ -135,6 +164,11 @@ const ProductDetail = () => {
 
   const isWishlisted = product ? isInWishlist(product.id) : false;
   const currentPrice = product?.price ?? 0;
+  const isOutOfStock = product?.in_stock === false;
+  const originalPrice = product?.original_price ?? null;
+  const discountPct = product?.is_on_sale && originalPrice && currentPrice
+    ? Math.round((1 - currentPrice / originalPrice) * 100)
+    : 0;
 
   if (loading) {
     return (
@@ -160,7 +194,7 @@ const ProductDetail = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <div className="flex flex-col items-center justify-center min-h-[60vh] pt-36">
-          <h1 className="font-serif text-2xl text-foreground mb-4">
+          <h1 className="font-display text-2xl text-foreground mb-4">
             {isArabic ? "المنتج غير موجود" : "Product Not Found"}
           </h1>
           <Link to="/" className="text-primary hover:underline text-sm">
@@ -202,16 +236,46 @@ const ProductDetail = () => {
           >
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-sm mb-6">
-              <Link to="/" className="text-muted-foreground hover:text-burgundy transition-colors">{isArabic ? "الرئيسية" : "Home"}</Link>
+              <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">{isArabic ? "الرئيسية" : "Home"}</Link>
               <span className="text-muted-foreground">/</span>
-              <Link to="/shop" className="text-muted-foreground hover:text-burgundy transition-colors">{isArabic ? "المتجر" : "Shop"}</Link>
+              <Link to="/shop" className="text-muted-foreground hover:text-primary transition-colors">{isArabic ? "المتجر" : "Shop"}</Link>
+              {product.asper_category && (
+                <>
+                  <span className="text-muted-foreground">/</span>
+                  <Link
+                    to={`/shop?category=${encodeURIComponent(product.asper_category)}`}
+                    className="text-muted-foreground hover:text-primary transition-colors truncate max-w-[120px]"
+                  >
+                    {product.asper_category}
+                  </Link>
+                </>
+              )}
             </nav>
 
             {/* Above the Fold: Brand, Title, Price */}
             <div className="mb-8">
-              <span className="text-xs font-bold uppercase tracking-[0.3em] text-polished-gold/70 mb-3 block font-body">{brandName}</span>
-              <h1 className="font-serif text-3xl lg:text-4xl text-asper-ink leading-tight mb-6">{product.title}</h1>
-              <SplitPrice amount={currentPrice} />
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">{brandName}</span>
+                {isOutOfStock && (
+                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 bg-muted-foreground/20 text-muted-foreground rounded">
+                    {isArabic ? "نفد المخزون" : "Out of Stock"}
+                  </span>
+                )}
+                {!isOutOfStock && discountPct > 0 && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-polished-gold text-dark-charcoal rounded">
+                    -{discountPct}% OFF
+                  </span>
+                )}
+              </div>
+              <h1 className="font-display text-3xl lg:text-4xl text-foreground leading-tight mb-6">{product.title}</h1>
+              <div className="flex items-baseline gap-3">
+                <SplitPrice amount={currentPrice} />
+                {discountPct > 0 && originalPrice && (
+                  <span className="text-base text-muted-foreground line-through font-body">
+                    {originalPrice.toFixed(3)} JD
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Pharmacist Note — Frosted Glass Panel */}
@@ -253,25 +317,18 @@ const ProductDetail = () => {
 
             {/* Add to Cart — Primary CTA */}
             <div ref={ctaRef} className="space-y-6 mb-10">
-              {/* Quantity Selector — Gold bordered */}
-              <div
-                className="flex items-center justify-center gap-8 py-4 rounded-sm"
-                style={{ border: "1px solid hsl(var(--polished-gold) / 0.3)" }}
-              >
-                <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-3 hover:text-burgundy transition-colors"><Minus className="w-4 h-4" /></button>
+              <div className="flex items-center justify-center gap-8 py-4 border border-polished-gold/30">
+                <button aria-label="Decrease quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-3 hover:text-burgundy transition-colors"><Minus className="w-4 h-4" /></button>
                 <span className="text-lg font-body font-medium w-8 text-center text-asper-ink">{quantity}</span>
-                <button onClick={() => setQuantity(quantity + 1)} className="p-3 hover:text-burgundy transition-colors"><Plus className="w-4 h-4" /></button>
+                <button aria-label="Increase quantity" onClick={() => setQuantity(quantity + 1)} className="p-3 hover:text-burgundy transition-colors"><Plus className="w-4 h-4" /></button>
               </div>
 
               <div className="flex gap-4">
-                <Button
-                  onClick={handleAddToCart}
-                  variant="luxury"
-                  size="luxury-lg"
-                  className="flex-1 transition-all duration-200 hover:scale-[1.01]"
-                >
+                <Button onClick={handleAddToCart} disabled={isOutOfStock} variant="luxury" size="luxury-lg" className="flex-1 disabled:opacity-50 disabled:cursor-not-allowed">
                   <ShoppingBag className="w-5 h-5 me-3" />
-                  {isArabic ? "أضف إلى الحقيبة" : "Add to Ritual"} — {formatJODSimple(currentPrice * quantity)}
+                  {isOutOfStock
+                    ? (isArabic ? "نفد المخزون" : "Out of Stock")
+                    : `${isArabic ? "أضف إلى الحقيبة" : "Add to Ritual"} — ${formatJODSimple(currentPrice * quantity)}`}
                 </Button>
                 <button
                   onClick={handleWishlistToggle}
@@ -495,7 +552,7 @@ const ProductDetail = () => {
       {relatedProducts.length > 0 && (
         <section className="py-16" style={{ background: "linear-gradient(to bottom right, hsl(240 20% 99%), white)" }}>
           <div className="container mx-auto px-4 max-w-7xl">
-            <h2 className="font-serif text-2xl text-asper-ink mb-8">{isArabic ? "قد يعجبك أيضاً" : "You May Also Like"}</h2>
+            <h2 className="font-display text-2xl text-foreground mb-8">{isArabic ? "قد يعجبك أيضاً" : "You May Also Like"}</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map((rp) => (
                 <Link key={rp.id} to={`/product/${rp.handle}`} className="group">
