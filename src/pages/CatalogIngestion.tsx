@@ -98,9 +98,10 @@ export default function CatalogIngestion() {
           `Ingested ${data.inserted} products. ${data.quarantined} quarantined.`,
         );
       }
-    } catch (err: any) {
-      console.error("Ingestion failed:", err);
-      toast.error(err.message || "Ingestion failed");
+    } catch (err: unknown) {
+      const error = err as { message?: string };
+      console.error("Ingestion failed:", error);
+      toast.error(error.message || "Ingestion failed");
     } finally {
       setIsUploading(false);
     }

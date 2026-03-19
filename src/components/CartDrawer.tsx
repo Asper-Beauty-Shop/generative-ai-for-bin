@@ -107,7 +107,7 @@ export const CartDrawer = () => {
             {checkoutMode === "cod" && (
               <button
                 onClick={handleBackToCart}
-                className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-burgundy transition-colors mr-2"
+                className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors mr-2"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
@@ -121,7 +121,7 @@ export const CartDrawer = () => {
             </SheetTitle>
             <button
               onClick={() => handleOpenChange(false)}
-              className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-burgundy transition-colors"
+              className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -226,7 +226,9 @@ export const CartDrawer = () => {
                               <img
                                 src={item.product.node.images.edges[0].node.url}
                                 alt={item.product.node.title}
-                                className="w-full h-full object-cover mix-blend-multiply"
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover"
                               />
                             )}
                           </div>

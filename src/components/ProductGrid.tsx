@@ -182,7 +182,19 @@ export const ProductGrid = ({
 
       return true;
     });
-  }, [categoryFilteredProducts, filters]);
+
+    const sorted = [...filtered];
+    if (sortBy === "price-asc") sorted.sort((a, b) =>
+      parseFloat(a.node.priceRange.minVariantPrice.amount) - parseFloat(b.node.priceRange.minVariantPrice.amount));
+    else if (sortBy === "price-desc") sorted.sort((a, b) =>
+      parseFloat(b.node.priceRange.minVariantPrice.amount) - parseFloat(a.node.priceRange.minVariantPrice.amount));
+    else if (sortBy === "newest") sorted.sort((a, b) => {
+      const da = a.node.createdAt ? new Date(a.node.createdAt).getTime() : 0;
+      const db = b.node.createdAt ? new Date(b.node.createdAt).getTime() : 0;
+      return db - da;
+    });
+    return sorted;
+  }, [categoryFilteredProducts, filters, sortBy]);
 
   return (
     <section id="products" className="py-24 bg-soft-ivory">
@@ -249,17 +261,29 @@ export const ProductGrid = ({
             <div className="flex-1">
               {/* Results count */}
               {showFilters && (
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6 flex items-center justify-between gap-4">
                   <p className="font-body text-sm text-dark-charcoal">
                     {language === "ar"
                       ? `عرض ${filteredProducts.length} من ${products.length} منتج`
                       : `Showing ${filteredProducts.length} of ${products.length} products`}
                   </p>
-                  {pageInfo?.hasNextPage && (
-                    <p className="font-body text-xs text-muted-foreground">
-                      {language === "ar" ? "المزيد متاح" : "More available"}
-                    </p>
-                  )}
+                  <div className="flex items-center gap-3">
+                    <select
+                      value={sortBy}
+                      onChange={e => setSortBy(e.target.value as typeof sortBy)}
+                      className="font-body text-sm border border-border rounded px-2 py-1 bg-background text-foreground"
+                    >
+                      <option value="recommended">Pharmacist Recommended</option>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                      <option value="newest">Newest Arrivals</option>
+                    </select>
+                    {pageInfo?.hasNextPage && (
+                      <p className="font-body text-xs text-muted-foreground">
+                        {language === "ar" ? "المزيد متاح" : "More available"}
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
 
