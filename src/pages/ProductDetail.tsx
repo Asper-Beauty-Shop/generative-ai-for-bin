@@ -312,9 +312,9 @@ const ProductDetail = () => {
                   }}
                   className="flex flex-wrap gap-2"
                 >
-                  {product.key_ingredients.map((ing) => (
+                  {product.key_ingredients.map((ing, index) => (
                     <motion.div
-                      key={ing}
+                      key={`${ing}-${index}`}
                       variants={{
                         hidden: { opacity: 0, y: 30, scale: 0.98 },
                         visible: {
