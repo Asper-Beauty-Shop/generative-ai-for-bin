@@ -39,13 +39,22 @@ const TAB_FILTERS: Record<string, { concerns?: readonly string[]; asper_categori
 
 type PersonaKey = "dr_sami" | "ms_zain";
 
+interface DisplayProduct {
+  id: string;
+  handle?: string;
+  title: string;
+  brand?: string;
+  price?: number | null;
+  image_url?: string | null;
+}
+
 interface TabItem {
   key: string;
   en: string;
   ar: string;
 }
 
-function ProductRow({ products, isArabic }: { products: any[]; isArabic: boolean }) {
+function ProductRow({ products, isArabic }: { products: DisplayProduct[]; isArabic: boolean }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const scroll = (dir: "left" | "right") => {
     scrollRef.current?.scrollBy({ left: dir === "left" ? -320 : 320, behavior: "smooth" });
