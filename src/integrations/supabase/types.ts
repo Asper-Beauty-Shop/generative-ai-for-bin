@@ -379,6 +379,7 @@ export type Database = {
           gtin: string | null
           handle: string | null
           hex_swatch: string | null
+          hover_image_url: string | null
           id: string
           image_url: string | null
           in_stock: boolean | null
@@ -420,6 +421,7 @@ export type Database = {
           gtin?: string | null
           handle?: string | null
           hex_swatch?: string | null
+          hover_image_url?: string | null
           id?: string
           image_url?: string | null
           in_stock?: boolean | null
@@ -461,6 +463,7 @@ export type Database = {
           gtin?: string | null
           handle?: string | null
           hex_swatch?: string | null
+          hover_image_url?: string | null
           id?: string
           image_url?: string | null
           in_stock?: boolean | null
@@ -595,6 +598,36 @@ export type Database = {
           id?: string
           is_active?: boolean
           subscribed_at?: string
+        }
+        Relationships: []
+      }
+      shopify_webhook_log: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          id: string
+          payload: Json
+          processed: boolean
+          shopify_id: string | null
+          topic: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          payload?: Json
+          processed?: boolean
+          shopify_id?: string | null
+          topic: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          payload?: Json
+          processed?: boolean
+          shopify_id?: string | null
+          topic?: string
         }
         Relationships: []
       }
