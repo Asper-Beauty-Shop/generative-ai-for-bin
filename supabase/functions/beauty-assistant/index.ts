@@ -70,7 +70,7 @@ function formatProduct(p: Record<string, unknown>): string {
 }
 
 // deno-lint-ignore no-explicit-any
-async function fetchProductContext(supabase: any, userMessage: string, slug: string | null) {
+async function fetchProductContext(supabase: ReturnType<typeof createClient>, userMessage: string, slug: string | null) {
   const FIELDS = "id,title,handle,brand,price,primary_concern,regimen_step,pharmacist_note";
   let matched: Record<string, unknown>[] = [];
   if (slug) {
@@ -79,7 +79,7 @@ async function fetchProductContext(supabase: any, userMessage: string, slug: str
       .from("products")
       .select(FIELDS)
       .in("primary_concern", enums)
-      .eq("availability_status", "In_Stock")
+      .eq("availability_status", "in_stock")
       .order("bestseller_rank", { ascending: true, nullsFirst: false })
       .limit(6);
     matched = data || [];
@@ -88,7 +88,7 @@ async function fetchProductContext(supabase: any, userMessage: string, slug: str
     const { data } = await supabase
       .from("products")
       .select(FIELDS)
-      .eq("availability_status", "In_Stock")
+      .eq("availability_status", "in_stock")
       .order("bestseller_rank", { ascending: true, nullsFirst: false })
       .limit(6);
     matched = data || [];
@@ -220,6 +220,16 @@ serve(async (req) => {
         }
       }), { headers: { ...getCorsHeaders(req), "Content-Type": "application/json" } });
     }
+
+    // Persist transcript for analytics (fire-and-forget)
+    const productIds = products.map((p: Record<string, unknown>) => p.id).filter(Boolean);
+    supabase.from("chat_transcripts").insert({
+      user_message: userMessage,
+      ai_reply: replyText,
+      detected_concern: slug,
+      channel: route || "web",
+      product_ids: productIds,
+    }).then(() => {}).catch(() => {});
 
     return new Response(JSON.stringify({ reply: replyText, products: products.map((p: Record<string, unknown>) => ({ id: p.id, title: p.title, handle: p.handle })) }), { headers: { ...getCorsHeaders(req), "Content-Type": "application/json" } });
 

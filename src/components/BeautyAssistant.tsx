@@ -9,21 +9,19 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { ASPER_PROTOCOL } from "@/lib/asperProtocol";
-import { DigitalTray } from "./chat/DigitalTray";
+import { DigitalTray, type DigitalTrayProduct } from "./chat/DigitalTray";
 import { cn } from "@/lib/utils";
-import { sendConsultationSummaryEmail } from "@/lib/sendConsultationEmail";
 
 const LUXURY_EASE = [0.19, 1, 0.22, 1] as const;
 
 export const BeautyAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Record<string, any>[]>([]);
+  const [messages, setMessages] = useState<Array<{ role: string; content: string; trayProducts?: unknown[] }>>([]);
   const [inputValue, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { language, locale } = useLanguage();
   const isAr = locale === "ar";
   const scrollRef = useRef<HTMLDivElement>(null);
-  const emailSentRef = useRef(false);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -45,36 +43,7 @@ export const BeautyAssistant = () => {
         body: { messages: [...messages, userMsg], language }
       });
       if (error) throw error;
-      const reply = data.reply || "";
-      setMessages(prev => [...prev, { role: "assistant", content: reply, trayProducts: data.products }]);
-
-      // Send consultation summary email once per session
-      if (!emailSentRef.current && reply.length > 200) {
-        emailSentRef.current = true;
-        try {
-          const { data: { user } } = await supabase.auth.getUser();
-          if (user?.email) {
-            const { data: profile } = await supabase
-              .from("profiles")
-              .select("display_name")
-              .eq("user_id", user.id)
-              .maybeSingle();
-
-            await sendConsultationSummaryEmail({
-              to: user.email,
-              customer_name: profile?.display_name || undefined,
-              ai_summary: reply.slice(0, 800),
-              regimen: data.products?.map((p: any) => ({
-                title: p.title || p.name,
-                brand: p.brand,
-                price: p.price,
-              })),
-            });
-          }
-        } catch (emailErr) {
-          console.warn("Failed to send consultation email:", emailErr);
-        }
-      }
+      setMessages(prev => [...prev, { role: "assistant", content: data.reply, trayProducts: data.products }]);
     } catch (err) {
       console.error(err);
       toast.error(ASPER_PROTOCOL.errorShort[language === 'ar' ? 'ar' : 'en']);
@@ -100,7 +69,7 @@ export const BeautyAssistant = () => {
               <div className="relative shrink-0">
                 <div className="w-11 h-11 rounded-full overflow-hidden border border-polished-gold/40">
                   <img 
-                    src="/dr-sami-head.webp" 
+                    src="/dr-sami-head.png" 
                     alt="Dr. Sami" 
                     className="w-full h-full object-cover object-top"
                   />
@@ -188,8 +157,8 @@ export const BeautyAssistant = () => {
                       ? "bg-asper-ink text-polished-white font-medium rounded-2xl rounded-br-sm shadow-md" 
                       : "bg-white border border-polished-gold/20 text-asper-ink shadow-sm rounded-2xl rounded-bl-sm"
                   )}>
-                    {m.content}
-                    {m.trayProducts && <div className="mt-4"><DigitalTray products={m.trayProducts} /></div>}
+                    {m.content as string}
+                    {m.trayProducts && <div className="mt-4"><DigitalTray products={m.trayProducts as DigitalTrayProduct[]} /></div>}
                   </div>
                 </motion.div>
               ))}

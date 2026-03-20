@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ProductResultsGrid } from "../ProductResultsGrid";
+import type { ShopifyProduct } from "@/lib/shopify";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } },
@@ -21,8 +22,8 @@ describe("ProductResultsGrid", () => {
     const { container } = renderWithProviders(
       <ProductResultsGrid products={undefined} isLoading={true} error={null} />
     );
-    // Skeleton renders pulse animations
-    expect(container.querySelector(".animate-pulse")).toBeTruthy();
+    // Skeleton renders breathing animations
+    expect(container.querySelector(".animate-skeleton-breathe")).toBeTruthy();
   });
 
   it("shows error message when error is provided", () => {
@@ -94,7 +95,7 @@ describe("ProductResultsGrid", () => {
     };
 
     renderWithProviders(
-      <ProductResultsGrid products={[mockProduct as any]} isLoading={false} error={null} />
+      <ProductResultsGrid products={[mockProduct as ShopifyProduct]} isLoading={false} error={null} />
     );
     expect(screen.getByText("Test Serum")).toBeInTheDocument();
     expect(screen.getByText(/showing 1 products/i)).toBeInTheDocument();

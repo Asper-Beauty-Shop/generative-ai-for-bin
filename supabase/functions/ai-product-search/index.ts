@@ -31,7 +31,7 @@ serve(async (req) => {
     const { data: products, error: dbError } = await supabase
       .from("products")
       .select("id, title, handle, brand, category, price, primary_concern, tags")
-      .eq("availability_status", "In_Stock")
+      .eq("availability_status", "in_stock")
       .order("bestseller_rank", { ascending: true, nullsFirst: false })
       .limit(200);
 
@@ -106,7 +106,7 @@ Consider product titles, brands, categories, concerns, and tags when matching.`,
     }
 
     const matchedProducts = matchedIds
-      .map((id: string) => products?.find((p: any) => p.id === id))
+      .map((id: string) => products?.find((p: { id: string }) => p.id === id))
       .filter(Boolean);
 
     return new Response(JSON.stringify({ products: matchedProducts }), {
