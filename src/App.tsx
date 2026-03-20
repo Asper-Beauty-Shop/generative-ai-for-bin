@@ -17,6 +17,7 @@ import BrandVichy from "./pages/BrandVichy";
 import BrandDetail from "./pages/BrandDetail";
 import BestSellers from "./pages/BestSellers";
 import Offers from "./pages/Offers";
+import Wedding from "./pages/Wedding";
 import Contact from "./pages/Contact";
 import SkinConcerns from "./pages/SkinConcerns";
 import ConcernCollection from "./pages/ConcernCollection";
@@ -29,14 +30,18 @@ import Philosophy from "./pages/Philosophy";
 const BulkUpload = lazy(() => import("./pages/BulkUpload"));
 const AdminOrders = lazy(() => import("./pages/AdminOrders"));
 const ManageProducts = lazy(() => import("./pages/ManageProducts"));
+const CatalogIngestion = lazy(() => import("./pages/CatalogIngestion"));
 const TrackOrder = lazy(() => import("./pages/TrackOrder"));
+const AdminShopify = lazy(() => import("./pages/AdminShopify"));
 import Shop from "./pages/Shop";
 import ShopAllOrganized from "./components/ShopAllOrganized";
 import DriverDashboard from "./pages/DriverDashboard";
 import AdminAuditLogs from "./pages/AdminAuditLogs";
+import AdminEmailDashboard from "./pages/AdminEmailDashboard";
 import AsperIntelligence from "./pages/AsperIntelligence";
 import PurgeReview from "./pages/PurgeReview";
 import BrandIntelligenceDashboard from "./pages/BrandIntelligenceDashboard";
+import AdminSaleSubscribers from "./pages/AdminSaleSubscribers";
 import Health from "./pages/Health";
 import RegimenPortal from "./pages/RegimenPortal";
 import { RequireAdmin } from "./components/RequireAdmin";
@@ -96,6 +101,7 @@ const App = () => {
                 <Route path="/brands/:slug" element={<BrandDetail />} />
                 <Route path="/best-sellers" element={<BestSellers />} />
                 <Route path="/offers" element={<Offers />} />
+                <Route path="/wedding" element={<Wedding />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/skin-concerns" element={<SkinConcerns />} />
                 <Route
@@ -110,17 +116,21 @@ const App = () => {
                 <Route path="/intelligence" element={<AsperIntelligence />} />
                 <Route path="/health" element={<Health />} />
                 <Route path="/portal/regimen/:id" element={<RegimenPortal />} />
-                <Route path="/admin/bulk-upload" element={<BulkUpload />} />
-                <Route path="/admin/orders" element={<AdminOrders />} />
-                <Route path="/admin/products" element={<ManageProducts />} />
+                <Route path="/admin/bulk-upload" element={<RequireAdmin><BulkUpload /></RequireAdmin>} />
+                <Route path="/admin/orders" element={<RequireAdmin><AdminOrders /></RequireAdmin>} />
+                <Route path="/admin/products" element={<RequireAdmin><ManageProducts /></RequireAdmin>} />
+                <Route path="/admin/catalog-ingestion" element={<RequireAdmin><CatalogIngestion /></RequireAdmin>} />
                 <Route path="/track-order" element={<TrackOrder />} />
                 <Route path="/tracking" element={<Navigate to="/track-order" replace />} />
                 <Route path="/shipping" element={<Navigate to="/contact" replace />} />
                 <Route path="/returns" element={<Navigate to="/contact" replace />} />
                 <Route path="/consultation" element={<Navigate to="/skin-concerns" replace />} />
-                <Route path="/driver" element={<DriverDashboard />} />
-                <Route path="/admin/audit-logs" element={<AdminAuditLogs />} />
-                <Route path="/admin/purge-review" element={<PurgeReview />} />
+                <Route path="/driver" element={<RequireAdmin><DriverDashboard /></RequireAdmin>} />
+                <Route path="/admin/audit-logs" element={<RequireAdmin><AdminAuditLogs /></RequireAdmin>} />
+                <Route path="/admin/purge-review" element={<RequireAdmin><PurgeReview /></RequireAdmin>} />
+                <Route path="/admin/emails" element={<RequireAdmin><AdminEmailDashboard /></RequireAdmin>} />
+                <Route path="/admin/sale-subscribers" element={<AdminSaleSubscribers />} />
+                <Route path="/admin/shopify" element={<RequireAdmin><AdminShopify /></RequireAdmin>} />
                 <Route
                   path="/brand-intelligence"
                   element={

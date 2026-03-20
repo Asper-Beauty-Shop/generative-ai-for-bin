@@ -53,6 +53,39 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_transcripts: {
+        Row: {
+          ai_reply: string
+          channel: string
+          created_at: string
+          detected_concern: string | null
+          id: string
+          product_ids: string[] | null
+          session_id: string | null
+          user_message: string
+        }
+        Insert: {
+          ai_reply: string
+          channel?: string
+          created_at?: string
+          detected_concern?: string | null
+          id?: string
+          product_ids?: string[] | null
+          session_id?: string | null
+          user_message: string
+        }
+        Update: {
+          ai_reply?: string
+          channel?: string
+          created_at?: string
+          detected_concern?: string | null
+          id?: string
+          product_ids?: string[] | null
+          session_id?: string | null
+          user_message?: string
+        }
+        Relationships: []
+      }
       cod_orders: {
         Row: {
           assigned_at: string | null
@@ -340,21 +373,25 @@ export type Database = {
           contraindications: string | null
           created_at: string
           description: string
+          discount_percent: number | null
           fts: unknown
           gold_stitch_tier: boolean | null
           gtin: string | null
           handle: string | null
           hex_swatch: string | null
+          hover_image_url: string | null
           id: string
           image_url: string | null
           in_stock: boolean | null
           inventory_total: number | null
           is_bestseller: boolean | null
           is_hero: boolean
+          is_on_sale: boolean
           key_ingredients: string[] | null
           medical_tags: string[] | null
           mpn: string | null
           name: string
+          original_price: number | null
           pharmacist_note: string | null
           price: number
           primary_concern: string | null
@@ -378,21 +415,25 @@ export type Database = {
           contraindications?: string | null
           created_at?: string
           description: string
+          discount_percent?: number | null
           fts?: unknown
           gold_stitch_tier?: boolean | null
           gtin?: string | null
           handle?: string | null
           hex_swatch?: string | null
+          hover_image_url?: string | null
           id?: string
           image_url?: string | null
           in_stock?: boolean | null
           inventory_total?: number | null
           is_bestseller?: boolean | null
           is_hero?: boolean
+          is_on_sale?: boolean
           key_ingredients?: string[] | null
           medical_tags?: string[] | null
           mpn?: string | null
           name: string
+          original_price?: number | null
           pharmacist_note?: string | null
           price: number
           primary_concern?: string | null
@@ -416,21 +457,25 @@ export type Database = {
           contraindications?: string | null
           created_at?: string
           description?: string
+          discount_percent?: number | null
           fts?: unknown
           gold_stitch_tier?: boolean | null
           gtin?: string | null
           handle?: string | null
           hex_swatch?: string | null
+          hover_image_url?: string | null
           id?: string
           image_url?: string | null
           in_stock?: boolean | null
           inventory_total?: number | null
           is_bestseller?: boolean | null
           is_hero?: boolean
+          is_on_sale?: boolean
           key_ingredients?: string[] | null
           medical_tags?: string[] | null
           mpn?: string | null
           name?: string
+          original_price?: number | null
           pharmacist_note?: string | null
           price?: number
           primary_concern?: string | null
@@ -534,6 +579,57 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      sale_subscribers: {
+        Row: {
+          email: string
+          id: string
+          is_active: boolean
+          subscribed_at: string
+        }
+        Insert: {
+          email: string
+          id?: string
+          is_active?: boolean
+          subscribed_at?: string
+        }
+        Update: {
+          email?: string
+          id?: string
+          is_active?: boolean
+          subscribed_at?: string
+        }
+        Relationships: []
+      }
+      shopify_webhook_log: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          id: string
+          payload: Json
+          processed: boolean
+          shopify_id: string | null
+          topic: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          payload?: Json
+          processed?: boolean
+          shopify_id?: string | null
+          topic: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          payload?: Json
+          processed?: boolean
+          shopify_id?: string | null
+          topic?: string
+        }
+        Relationships: []
       }
       suppressed_emails: {
         Row: {

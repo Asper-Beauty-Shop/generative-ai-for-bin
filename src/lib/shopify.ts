@@ -96,7 +96,7 @@ interface DbRow {
   image_url: string | null;
   tags: string[] | null;
   created_at: string | null;
-  stock: number | null;
+  inventory_total?: number | null;
   availability_status: string | null;
   primary_concern: string | null;
   [key: string]: unknown;
@@ -104,7 +104,7 @@ interface DbRow {
 
 function rowToProduct(row: DbRow): ShopifyProduct {
   const title = row.title || row.name || "Unnamed Product";
-  const inStock = row.availability_status === "In_Stock" || (row.stock != null && row.stock > 0);
+  const inStock = row.availability_status === "in_stock" || (row.inventory_total != null && row.inventory_total > 0);
   return {
     node: {
       id: row.id,
@@ -145,16 +145,16 @@ function rowToProduct(row: DbRow): ShopifyProduct {
 // ── Data fetching (Supabase-backed) ──
 
 const PRODUCT_COLUMNS =
-  "id, title, name, description, handle, brand, category, price, image_url, tags, created_at, stock, availability_status, primary_concern, bestseller_rank";
+  "id, title, name, description, handle, brand, category, price, image_url, tags, created_at, inventory_total, availability_status, primary_concern, bestseller_rank";
 
 export async function fetchProducts(
   first: number = 24,
   _query?: string,
 ): Promise<ShopifyProduct[]> {
-  let q = supabase
+  const q = supabase
     .from("products")
     .select(PRODUCT_COLUMNS)
-    .eq("availability_status", "In_Stock")
+    .eq("availability_status", "in_stock")
     .order("bestseller_rank", { ascending: true, nullsFirst: false })
     .limit(first);
 
@@ -175,7 +175,7 @@ export async function fetchProductsPaginated(
   const { data, error, count } = await supabase
     .from("products")
     .select("*", { count: "exact" })
-    .eq("availability_status", "In_Stock")
+    .eq("availability_status", "in_stock")
     .order("bestseller_rank", { ascending: true, nullsFirst: false })
     .range(offset, offset + first - 1);
 
@@ -214,7 +214,7 @@ export async function searchProducts(
   if (error) {
     // Fallback to ilike text search if the RPC is unavailable.
     // Sanitize to remove characters that break the PostgREST filter syntax.
-    const sanitized = searchTerm.replace(/[%_,()\[\]]/g, " ").trim();
+    const sanitized = searchTerm.replace(/[%_,()[\]]/g, " ").trim();
     const term = `%${sanitized}%`;
     const { data: fallback, error: fallbackError } = await supabase
       .from("products")
@@ -226,10 +226,10 @@ export async function searchProducts(
       console.error("searchProducts error:", fallbackError);
       return [];
     }
-    return (fallback ?? []).map((row: any) => rowToProduct(row));
+    return (fallback ?? []).map((row: DbRow) => rowToProduct(row));
   }
 
-  return (data ?? []).map((row: any) => rowToProduct(row));
+  return (data ?? []).map((row: DbRow) => rowToProduct(row));
 }
 
 export async function fetchProductByHandle(handle: string) {
@@ -242,7 +242,7 @@ export async function fetchProductByHandle(handle: string) {
 
   if (error || !data) return null;
 
-  const p = rowToProduct(data as any);
+  const p = rowToProduct(data as DbRow);
   return p.node;
 }
 
