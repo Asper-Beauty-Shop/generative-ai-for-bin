@@ -40,7 +40,8 @@ export type DigitalTrayRegimen = {
   allProducts: RegimenProduct[];
 };
 
-function dbRowToRegimenProduct(row: any): RegimenProduct {
+   
+  function dbRowToRegimenProduct(row: unknown): RegimenProduct {
   return {
     id: row.id,
     title: row.title || row.name,

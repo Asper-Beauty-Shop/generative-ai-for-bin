@@ -94,7 +94,8 @@ describe("ProductResultsGrid", () => {
     };
 
     renderWithProviders(
-      <ProductResultsGrid products={[mockProduct as any]} isLoading={false} error={null} />
+       
+      <ProductResultsGrid products={[mockProduct as unknown]} isLoading={false} error={null} />
     );
     expect(screen.getByText("Test Serum")).toBeInTheDocument();
     expect(screen.getByText(/showing 1 products/i)).toBeInTheDocument();

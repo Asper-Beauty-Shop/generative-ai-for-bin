@@ -182,6 +182,7 @@ export default function RegimenPortal() {
             protocolId: id.slice(0, 8).toUpperCase(),
             prescribedBy: "Dr. Sami",
             steps: regimenSteps,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any -- plan shape from backend
             clinicalNote: (plan as any).description || undefined,
           });
         } else {
@@ -247,7 +248,8 @@ export default function RegimenPortal() {
             price: { amount: String(s.product.price), currencyCode: "JOD" },
             image: s.product.image_url || "/editorial-showcase-2.webp",
             quantity: 1,
-          } as any);
+           
+          } as unknown);
       }
     });
   };

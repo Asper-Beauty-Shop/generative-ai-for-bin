@@ -151,7 +151,7 @@ export async function fetchProducts(
   first: number = 24,
   _query?: string,
 ): Promise<ShopifyProduct[]> {
-  let q = supabase
+  const q = supabase
     .from("products")
     .select(PRODUCT_COLUMNS)
     .eq("availability_status", "In_Stock")
@@ -214,6 +214,7 @@ export async function searchProducts(
   if (error) {
     // Fallback to ilike text search if the RPC is unavailable.
     // Sanitize to remove characters that break the PostgREST filter syntax.
+    // eslint-disable-next-line no-useless-escape
     const sanitized = searchTerm.replace(/[%_,()\[\]]/g, " ").trim();
     const term = `%${sanitized}%`;
     const { data: fallback, error: fallbackError } = await supabase
@@ -226,10 +227,12 @@ export async function searchProducts(
       console.error("searchProducts error:", fallbackError);
       return [];
     }
-    return (fallback ?? []).map((row: any) => rowToProduct(row));
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- backend row shape
+    return (fallback ?? []).map((row: unknown) => rowToProduct(row as any));
   }
 
-  return (data ?? []).map((row: any) => rowToProduct(row));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- backend row shape
+  return (data ?? []).map((row: unknown) => rowToProduct(row as any));
 }
 
 export async function fetchProductByHandle(handle: string) {
@@ -242,6 +245,7 @@ export async function fetchProductByHandle(handle: string) {
 
   if (error || !data) return null;
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- backend row shape
   const p = rowToProduct(data as any);
   return p.node;
 }

@@ -45,7 +45,8 @@ interface TabItem {
   ar: string;
 }
 
-function ProductRow({ products, isArabic }: { products: any[]; isArabic: boolean }) {
+   
+  function ProductRow({ products, isArabic }: { products: unknown[]; isArabic: boolean }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const scroll = (dir: "left" | "right") => {
     scrollRef.current?.scrollBy({ left: dir === "left" ? -320 : 320, behavior: "smooth" });

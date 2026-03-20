@@ -55,11 +55,11 @@ export async function runAntigravityDiagnostic(): Promise<{
   try {
     // Dynamic imports so this module remains safe to bundle in browser contexts
     // even though the runtime branch above will never reach here in a browser.
-    // @ts-ignore -- Node-only dynamic imports, guarded by window check above
+    // @ts-expect-error -- Node-only dynamic imports, guarded by window check above, safe in browser
     const { exec } = await import(/* @vite-ignore */ "child_process");
-    // @ts-ignore
+    // @ts-expect-error -- Node-only dynamic imports, guarded by window check above, safe in browser
     const util = await import(/* @vite-ignore */ "util");
-    // @ts-ignore
+    // @ts-expect-error -- Node-only dynamic imports, guarded by window check above, safe in browser
     const path = await import(/* @vite-ignore */ "path");
     const execAsync = util.promisify(exec);
 

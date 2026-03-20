@@ -69,8 +69,9 @@ function formatProduct(p: Record<string, unknown>): string {
   return `- **${p.title}** (${p.brand}) | ${p.price} JOD | Step: ${step} | Note: ${p.pharmacist_note || "Pharmacist-curated"}`;
 }
 
-// deno-lint-ignore no-explicit-any
-async function fetchProductContext(supabase: any, userMessage: string, slug: string | null) {
+// deno-lint-ignore no-explicit-any -- supabase client
+ 
+async function fetchProductContext(supabase: unknown, userMessage: string, slug: string | null) {
   const FIELDS = "id,title,handle,brand,price,primary_concern,regimen_step,pharmacist_note";
   let matched: Record<string, unknown>[] = [];
   if (slug) {

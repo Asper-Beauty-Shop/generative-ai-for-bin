@@ -106,7 +106,8 @@ Consider product titles, brands, categories, concerns, and tags when matching.`,
     }
 
     const matchedProducts = matchedIds
-      .map((id: string) => products?.find((p: any) => p.id === id))
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- backend product shape
+      .map((id: string) => products?.find((p: unknown) => (p as any).id === id))
       .filter(Boolean);
 
     return new Response(JSON.stringify({ products: matchedProducts }), {

@@ -231,7 +231,8 @@ export default function AsperIntelligence() {
 
       if (error) throw error;
       return data?.reply ?? "Intelligence protocol reset required. Please standby.";
-    } catch (error: any) {
+     
+    } catch (error: unknown) {
       console.error("Intelligence error:", error);
       const isTimeout = error?.message?.includes("timeout") || error?.message?.includes("timed out");
       const isNetwork = error?.message?.includes("Failed to fetch") || error?.message?.includes("NetworkError");
