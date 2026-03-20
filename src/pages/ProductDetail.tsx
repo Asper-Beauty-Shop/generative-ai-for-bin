@@ -333,7 +333,7 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Add to Cart â€” Primary CTA */}
+            {/* Add to Cart — Primary CTA */}
             <div ref={ctaRef} className="space-y-6 mb-10">
               <div className="flex items-center justify-center gap-8 py-4 border border-polished-gold/30">
                 <button aria-label="Decrease quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-3 hover:text-burgundy transition-colors"><Minus className="w-4 h-4" /></button>
