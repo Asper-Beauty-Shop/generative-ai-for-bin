@@ -36,6 +36,7 @@ export const ProductGrid = ({
     brands: [],
     priceRange: [0, 5000],
   });
+  const [sortBy, setSortBy] = useState<"default" | "price-asc" | "price-desc" | "newest">("default");
   const { language } = useLanguage();
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
@@ -161,7 +162,7 @@ export const ProductGrid = ({
 
   // Apply user filters
   const filteredProducts = useMemo(() => {
-    return categoryFilteredProducts.filter((product) => {
+    const filtered = categoryFilteredProducts.filter((product) => {
       const { node } = product;
       const price = parseFloat(node.priceRange.minVariantPrice.amount);
 

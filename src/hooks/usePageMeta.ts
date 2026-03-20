@@ -49,6 +49,18 @@ export function usePageMeta({ title, description, image, canonical, type, jsonLd
       link.href = url;
     }
 
+    // Clear stale tags when value is not provided
+    if (!description) {
+      document.querySelector('meta[name="description"]')?.remove();
+      document.querySelector('meta[property="og:description"]')?.remove();
+    }
+    if (!image) {
+      document.querySelector('meta[property="og:image"]')?.remove();
+    }
+    if (!type) {
+      document.querySelector('meta[property="og:type"]')?.remove();
+    }
+
     // JSON-LD structured data
     const scriptId = "page-jsonld";
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;

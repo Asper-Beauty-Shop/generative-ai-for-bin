@@ -7,6 +7,8 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+interface ProductRow { id: string; [key: string]: unknown; }
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -106,7 +108,7 @@ Consider product titles, brands, categories, concerns, and tags when matching.`,
     }
 
     const matchedProducts = matchedIds
-      .map((id: string) => products?.find((p: Record<string, unknown>) => p.id === id))
+      .map((id: string) => (products as ProductRow[])?.find((p) => p.id === id))
       .filter(Boolean);
 
     return new Response(JSON.stringify({ products: matchedProducts }), {

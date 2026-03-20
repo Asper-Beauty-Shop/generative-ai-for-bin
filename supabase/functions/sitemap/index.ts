@@ -22,12 +22,17 @@ Deno.serve(async () => {
   const supabase = createClient(supabaseUrl, supabaseKey);
 
   // Fetch all active product handles + updated_at
-  const { data: products } = await supabase
+  const { data: products, error: productsError } = await supabase
     .from("products")
     .select("handle, updated_at")
     .neq("availability_status", "Pending_Purge")
     .not("handle", "is", null)
     .order("updated_at", { ascending: false });
+
+  if (productsError) {
+    console.error("Sitemap: failed to fetch products", productsError);
+    return new Response("Failed to generate sitemap", { status: 500 });
+  }
 
   const now = new Date().toISOString().split("T")[0];
 

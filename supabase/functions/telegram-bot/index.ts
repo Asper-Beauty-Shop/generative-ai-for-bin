@@ -11,9 +11,9 @@ if (!BOT_TOKEN) {
 const BEAUTY_ASSISTANT_URL = "https://vhgwvfedgfmcixhdyttt.supabase.co/functions/v1/beauty-assistant";
 
 // In-memory conversation history per chat (resets on cold start — acceptable for edge functions)
-const conversations = new Map<number, Array<{ role: string; content: string }>>();
+const conversations = new Map<string, Array<{ role: string; content: string }>>();
 
-async function sendMessage(chatId: number, text: string) {
+async function sendMessage(chatId: string, text: string) {
   await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -25,7 +25,7 @@ async function sendMessage(chatId: number, text: string) {
   });
 }
 
-async function sendTyping(chatId: number) {
+async function sendTyping(chatId: string) {
   await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendChatAction`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
   const message = update.message as Record<string, unknown> | undefined;
   if (!message) return new Response("OK", { status: 200 });
 
-  const chatId = (message.chat as Record<string, unknown>)?.id as number;
+  const chatId = String((message.chat as Record<string, unknown>)?.id ?? "");
   const text = message.text as string | undefined;
   const firstName = ((message.from as Record<string, unknown>)?.first_name as string) || "there";
 

@@ -12,7 +12,7 @@
  * Grid: flex flex-col h-full + mt-auto → buttons always pin to bottom regardless of title length
  */
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { BlurUpImage } from "@/components/BlurUpImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,7 @@ function formatPrice(price: number) {
 function ClinicalCard({ product }: { product: ClinicalProduct }) {
   const { locale } = useLanguage();
   const isAr = locale === "ar";
+  const navigate = useNavigate();
 
   const discount = product.original_price && product.original_price > product.price
     ? Math.round(((product.original_price - product.price) / product.original_price) * 100)
@@ -120,11 +121,12 @@ function ClinicalCard({ product }: { product: ClinicalProduct }) {
         </div>
 
         {/* Quick Add button */}
-        <Link to={`/product/${product.handle}`}>
-          <button className="w-full py-3 bg-[#800020] text-white font-montserrat font-semibold text-sm rounded transition-all duration-[400ms] group-hover:bg-[#5a0016] active:scale-[0.98]">
-            {locale === "ar" ? "إضافة سريعة" : "Quick Add"}
-          </button>
-        </Link>
+        <button
+          onClick={() => navigate(`/product/${product.handle}`)}
+          className="w-full py-3 bg-[#800020] text-white font-montserrat font-semibold text-sm rounded transition-all duration-[400ms] group-hover:bg-[#5a0016] active:scale-[0.98]"
+        >
+          {locale === "ar" ? "إضافة سريعة" : "Quick Add"}
+        </button>
       </div>
     </article>
   );
