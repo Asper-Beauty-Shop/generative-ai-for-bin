@@ -293,46 +293,6 @@ const ProductDetail = () => {
             {/* Gold Divider */}
             <div className="w-16 h-px bg-polished-gold mb-10" />
 
-            {/* Key Clinical Actives — animated stagger section */}
-            {product.key_ingredients && product.key_ingredients.length > 0 && (
-              <div className="mb-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-4">
-                  {isArabic ? "المكونات الفعالة الرئيسية" : "Key Clinical Actives"}
-                </p>
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-100px" }}
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: {
-                      opacity: 1,
-                      transition: { staggerChildren: 0.15, delayChildren: 0.1 },
-                    },
-                  }}
-                  className="flex flex-wrap gap-2"
-                >
-                  {product.key_ingredients.map((ing, index) => (
-                    <motion.div
-                      key={`${ing}-${index}`}
-                      variants={{
-                        hidden: { opacity: 0, y: 30, scale: 0.98 },
-                        visible: {
-                          opacity: 1,
-                          y: 0,
-                          scale: 1,
-                          transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] },
-                        },
-                      }}
-                      className="px-3 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-xs text-foreground font-medium"
-                    >
-                      {ing}
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </div>
-            )}
-
             {/* Add to Cart — Primary CTA */}
             <div ref={ctaRef} className="space-y-6 mb-10">
               <div className="flex items-center justify-center gap-8 py-4 border border-polished-gold/30">
