@@ -9,10 +9,17 @@ import { translateTitle } from "@/lib/productUtils";
 import { formatJOD } from "@/lib/productImageUtils";
 import { ArrowRight, Heart, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function Wishlist() {
   const { language } = useLanguage();
   const isAr = language === "ar";
+
+  usePageMeta({
+    title: isAr ? "قائمة الأمنيات | أسبر بيوتي" : "My Wishlist | Asper Beauty",
+    description: isAr ? "منتجاتك المفضلة في أسبر بيوتي." : "Your saved favorite products at Asper Beauty.",
+    canonical: "/wishlist",
+  });
   const { items, removeItem, clearWishlist } = useWishlistStore();
   const addToCart = useCartStore((state) => state.addItem);
   const setCartOpen = useCartStore((state) => state.setOpen);

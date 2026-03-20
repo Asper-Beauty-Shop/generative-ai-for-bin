@@ -19,6 +19,7 @@ import {
   Search,
 } from "lucide-react";
 import { format } from "date-fns";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 interface OrderItem {
   id: string;
@@ -67,6 +68,12 @@ const statusConfig: Record<
 };
 
 const TrackOrder = () => {
+  usePageMeta({
+    title: "Track Your Order | Asper Beauty",
+    description: "Track your Asper Beauty order status in real time. Enter your order number and access code.",
+    canonical: "/track-order",
+  });
+
   const [searchParams] = useSearchParams();
   const [orderNumber, setOrderNumber] = useState(
     searchParams.get("order") || "",
